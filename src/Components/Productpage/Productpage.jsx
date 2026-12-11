@@ -11,11 +11,6 @@ export default function Productpage() {
     let res = await req.json()
     data = res.all
     let all = data
-    let kid = data.kid
-    let men = data.men
-    let modern = data.modern
-    let sprty = data.sprty
-    let vintage = data.vintage
     // display(all)
     dis(all)
     // console.log(data);
@@ -44,7 +39,7 @@ export default function Productpage() {
 
   function dis(product) {
     let sum = "";
-    product.map((item) => {
+    product.forEach((item) => {
       sum += `
         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
           <div id="card-${item.id}" class="card wow fadeInUp" data-wow-duration="1.5s">
@@ -62,35 +57,7 @@ export default function Productpage() {
     document.getElementById("row").innerHTML = sum;
   
     // Add click event listener to each card
-    product.map((item) => {
-      const cardElement = document.getElementById(`card-${item.id}`);
-      cardElement.addEventListener("click", () => {
-        // Handle click event for the specific card with ID 'item.id'
-        get(item.id);
-      });
-    });
-  }
-  function dis(product) {
-    let sum = "";
-    product.map((item) => {
-      sum += `
-        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
-          <div id="card-${item.id}" class="card wow fadeInUp" data-wow-duration="1.5s">
-            <div class="card-img">
-              <img class="card-img-top" src="${item.img_url}" alt="Card image cap" />
-            </div>
-            <div class="card-body">
-              <h5 class="card-title">${item.title}</h5>
-              <p class="card-text">${item.price}</p>
-            </div>
-          </div>
-        </div>
-      `;
-    });
-    document.getElementById("row").innerHTML = sum;
-  
-    // Add click event listener to each card
-    product.map((item) => {
+    product.forEach((item) => {
       const cardElement = document.getElementById(`card-${item.id}`);
       cardElement.addEventListener("click", () => {
         // Handle click event for the specific card with ID 'item.id'
@@ -195,16 +162,16 @@ export default function Productpage() {
           <nav aria-label="Page navigation example">
             <ul class="pagination">
               <li  class="page-item">
-                <a class="page-link" href="#" aria-label="Previous">
+                <a class="page-link" href="#products-page-prev" aria-label="Previous">
                   <span aria-hidden="true">&laquo;</span>
                   <span class="sr-only">Previous</span>
                 </a>
               </li>
-              <li class="page-item"><a class="page-link" href="#">1</a></li>
-              <li class="page-item"><a class="page-link" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#products-page-1">1</a></li>
+              <li class="page-item"><a class="page-link" href="#products-page-2">2</a></li>
+              <li class="page-item"><a class="page-link" href="#products-page-3">3</a></li>
               <li  class="page-item">
-                <a class="page-link" href="#" aria-label="Next">
+                <a class="page-link" href="#products-page-next" aria-label="Next">
                   <span aria-hidden="true">&raquo;</span>
                   <span class="sr-only">Next</span>
                 </a>
